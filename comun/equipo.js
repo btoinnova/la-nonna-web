@@ -13,7 +13,7 @@
       '<p class="eq-sub">' + (codigoInicial ? 'Escribe tu nombre para empezar tu turno.' : 'Escanea el QR del día de tu puesto. Te lo da el encargado.') + '</p>' +
       (aviso ? '<div class="eq-aviso" role="alert">' + E(aviso) + '</div>' : '') +
       '<label class="eq-campo">Tu nombre<input id="eq-n" maxlength="40" autocomplete="name" value="' + E(L.leerLocal('ln_persona', '')) + '"></label>' +
-      (codigoInicial ? '' : '<button class="eq-btn" id="eq-esc">📷 Escanear QR del día</button>' + (L.MODO_APK ? '' : '<label class="eq-campo">o escribe el código<input id="eq-c" maxlength="30" autocapitalize="characters" autocomplete="off"></label>')) +
+      (codigoInicial ? '' : '<button class="eq-btn" id="eq-esc">' + U.ic('camara') + ' Escanear QR del día</button>' + (L.MODO_APK ? '' : '<label class="eq-campo">o escribe el código<input id="eq-c" maxlength="30" autocapitalize="characters" autocomplete="off"></label>')) +
       (L.MODO_APK ? '' : '<button class="eq-btn" id="eq-ok">' + (codigoInicial ? 'Empezar' : 'Activar') + '</button>') + '<div class="eq-err" id="eq-err" role="alert"></div></div>';
     var codigo = codigoInicial;
     function activar(cod, v) {
@@ -27,7 +27,7 @@
         if (location.hash) history.replaceState(null, '', location.pathname);
         var m = document.querySelector('.modal-bg'); if (m) m.remove();
         listo(r.data);
-        return { ok: true, texto: '✓ Activado' };
+        return { ok: true, texto: 'Activado' };
       });
     }
     if (document.getElementById('eq-ok')) document.getElementById('eq-ok').onclick = function () { activar(codigo || leerCodigo(document.getElementById('eq-c').value), via); };
@@ -50,7 +50,7 @@
 
   // Trazabilidad en el navegador (donde no se pueden bloquear las capturas): marca de agua con el nombre y la hora sobre toda la pantalla.
   function marcaDeAgua(persona) {
-    if (L.MODO_APK) return;
+    if (L.MODO_APK || window.LN_DEMO) return;       // en la demo no se muestra la marca de agua del navegador
     var m = document.getElementById('marca-agua');
     if (!m) { m = document.createElement('div'); m.id = 'marca-agua'; m.setAttribute('aria-hidden', 'true'); document.body.appendChild(m); }
     var h = new Date().toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' }), t = persona + ' · ' + h, f = '';

@@ -8,7 +8,7 @@
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;gap:4px;padding:0;margin-bottom:14px;background:linear-gradient(135deg,#FFF3DF 0%,#FFFFFF 70%)}
 .hero-txt{max-width:56%;padding:16px 0 14px 16px;display:flex;flex-direction:column;gap:6px;z-index:1}
 .hero-t{font-size:25px;line-height:1.1;color:var(--marino)}
-.hero-txt p{margin:0;font-size:13.5px;color:var(--suave);line-height:1.4}
+.hero-txt p{margin:0;font-size:15px;color:var(--suave);line-height:1.4}
 .hero .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .hero-chef{position:absolute;right:-84px;top:8px;width:279px;height:auto;display:block;filter:drop-shadow(0 4px 8px rgba(20,32,74,.18))}
 /* Plato destacado a lo ancho */
@@ -20,7 +20,7 @@
 .dest-in .precio{font-size:20px}
 /* "by BTo Innova": discreto y al pie de la pantalla; el protagonista del splash es el logo de La Nonna. */
 .by-logo{display:flex;align-items:center;gap:.4em;justify-content:center}
-.by-logo span{font:400 12px system-ui,sans-serif;color:#4E5A6C}
+.by-logo span{font:400 14px system-ui,sans-serif;color:#4E5A6C}
 .by-logo img{height:20px;width:auto;opacity:.9}
 .splash .by-logo{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom))}
 .cat-t{font-size:12.5px;font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.6px;margin:16px 2px 8px}
@@ -40,7 +40,7 @@
 .sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
 .sub-tabs button{border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:44px}
 .sub-tabs button.on{background:var(--marino);color:#fff;border-color:var(--marino)}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--suave);margin:6px 0 10px;line-height:1.4}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--suave);margin:6px 0 10px;line-height:1.4}
 .chk input{margin-top:3px;width:20px;height:20px;flex:none}
 .acum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0}
 .acum div{background:var(--fondo);border-radius:12px;padding:10px 4px}
@@ -66,5 +66,32 @@ button,.btn,[data-act],.tab{transition:transform .12s ease,filter .12s ease,back
 button:not(:disabled):active,.btn:not(:disabled):active,[data-act]:active{transform:scale(.94);filter:brightness(.94)}
 /* Mi pedido: cambiar cantidad y quitar platos */
 .item-c .r2{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.quitar{background:none;border:0;color:#B3261E;font-weight:700;font-size:13.5px;padding:8px 4px;cursor:pointer}
+.quitar{background:none;border:0;color:#B3261E;font-weight:700;font-size:15px;padding:10px 6px;min-height:44px;cursor:pointer}
 .r-vaciar{display:flex;justify-content:flex-end;margin-bottom:2px}
+
+/* ===== Acabado (22-dic): jerarquía y ritmo. Menos chips, títulos de sección con peso, espacio 16/24. ===== */
+main{padding:16px}
+h2.titulo{font-size:32px;margin-bottom:4px}
+.sub{margin:0 0 16px}
+/* Portada: fondo liso, datos en lista (no chips) */
+.hero{background:#FFF8EC;border:1px solid #F1DEC4;box-shadow:none;margin-bottom:20px}
+.hero-txt{gap:8px;padding:18px 0 16px 18px}
+.hero-t{font-size:26px;white-space:nowrap}
+.hero .chips{flex-direction:column;flex-wrap:nowrap;gap:6px;margin-top:6px}
+.hero .chips .pill{background:none;padding:0 0 0 16px;position:relative;font-size:15px;font-weight:500;color:var(--texto);border-radius:0}
+.hero .chips .pill::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--suave)}
+.hero .chips .pill-n{font-weight:700;color:#9A5B00}
+.hero .chips .pill-n::before{background:var(--naranja)}
+/* Títulos de categoría: encabezado real con filete, más aire arriba que abajo */
+.cat-t{font-size:19px;font-weight:700;color:var(--marino);text-transform:none;letter-spacing:0;margin:28px 0 12px;padding:0 2px 8px;border-bottom:1px solid var(--borde)}
+.cat-t:first-of-type{margin-top:20px}
+/* Tarjeta de plato: nombre y precio mandan; estado y etiquetas en texto simple */
+.plato{padding:14px;gap:14px;margin-bottom:12px;align-items:start}
+.plato h3{font-size:17px;font-weight:700;line-height:1.25}
+.plato .precio{font-size:19px}
+.plato p{margin:4px 0 8px}
+.plato .pill-g,.plato .pill-warn,.etq .pill{background:none;padding:0;border-radius:0;font-size:14px;font-weight:600;color:var(--suave)}
+.plato .pill-warn{color:#9A5B00}
+.plato h3 .pill-n{font-size:13px;padding:2px 8px;margin-left:4px;vertical-align:2px}
+.etq{margin:0 0 6px}
+.dest{margin-bottom:8px}

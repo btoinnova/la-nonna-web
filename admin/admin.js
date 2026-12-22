@@ -6,8 +6,8 @@
     control: null, tiempos: null, mesas: [], zonas: ['comedor', 'patio'], filtroC: '', menu: null, desde: '', mute: false, ultimo: -1, firma: '', errorVista: '' };
   var NOM = { dashboard: 'Dashboard', tablero: 'Tablero', control: 'Control', menu: 'Menú' };
   // Menú ☰ de arriba: cada ítem abre su propia pantalla.
-  var AJUSTES = [['clave', 'Contraseña'], ['pantallas', 'Equipo y QR del día'], ['clientes', 'Clientes'], ['mesas', 'Mesas'], ['alertas', 'Alertas de mesas'], ['pedidos', 'Pedidos y despacho'], ['local', 'Datos del local'], ['fidelidad', 'Programa de fidelidad']];
-  var TIT = { tablero: 'Tablero', control: 'Control', dashboard: 'Dashboard', menu: 'Menú', clave: 'Contraseña', pantallas: 'Equipo', clientes: 'Clientes', mesas: 'Mesas', alertas: 'Alertas de mesas', pedidos: 'Pedidos y despacho', local: 'Datos del local', fidelidad: 'Fidelidad' };
+  var AJUSTES = [['clave', 'Contraseña'], ['pantallas', 'Equipo y QR del día'], ['clientes', 'Clientes'], ['mesas', 'Mesas'], ['alertas', 'Alertas de mesas'], ['cobros', 'Cuenta de cobro (Transbank)'], ['pedidos', 'Pedidos y despacho'], ['local', 'Datos del local'], ['fidelidad', 'Programa de fidelidad']];
+  var TIT = { tablero: 'Tablero', control: 'Control', dashboard: 'Dashboard', menu: 'Menú', clave: 'Contraseña', pantallas: 'Equipo', clientes: 'Clientes', mesas: 'Mesas', alertas: 'Alertas de mesas', cobros: 'Cuenta de cobro', pedidos: 'Pedidos y despacho', local: 'Datos del local', fidelidad: 'Fidelidad' };
   var IC = {
     tablero: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>',
     control: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -29,7 +29,7 @@
 
   /* ================= ingreso ================= */
   function pantallaLogin(msg) {
-    $('raiz').innerHTML = '<div class="login"><form class="card" id="f-login" novalidate><div style="margin:0 auto 10px;display:flex;justify-content:center">' + U.logo(96) + '</div><h1 class="titulo" style="font-size:30px;color:var(--marino)">Delivery La Nonna</h1><p class="suave" style="margin:4px 0 16px;font-size:13.5px">Administración del local</p>' + (msg ? errBloque(msg) : '') + '<label class="campo" style="text-align:left">Usuario<input id="u" autocomplete="username" required></label><label class="campo" style="text-align:left">Contraseña<input id="c" type="password" autocomplete="current-password" required></label><button class="btn btn-p btn-bloque" type="submit" id="l-btn" style="margin-top:8px">Ingresar</button><div class="avance indet" id="l-av" hidden style="width:100%;margin-top:12px" role="progressbar" aria-label="Ingresando"><i></i></div><div class="avance-txt" id="l-txt" aria-live="polite"></div><div class="by">by <b>BTo Innova</b></div></form></div>';
+    $('raiz').innerHTML = '<div class="login"><form class="card" id="f-login" novalidate><div style="margin:0 auto 10px;display:flex;justify-content:center">' + U.logo(96) + '</div><h1 class="titulo" style="font-size:30px;color:var(--marino)">Delivery La Nonna</h1><p class="suave" style="margin:4px 0 16px;font-size:13.5px">Administración del local</p>' + (msg ? errBloque(msg) : '') + '<label class="campo" style="text-align:left">Usuario<input id="u" autocomplete="username" required></label><label class="campo" style="text-align:left">Contraseña<input id="c" type="password" autocomplete="current-password" required></label><button class="btn btn-p btn-bloque" type="submit" id="l-btn" style="margin-top:8px">Ingresar</button><div class="avance indet" id="l-av" hidden style="width:100%;margin-top:12px" role="progressbar" aria-label="Ingresando"><i></i></div><div class="avance-txt" id="l-txt" aria-live="polite"></div><div class="by">by <b>BTo Innova soluciones</b></div></form></div>';
     $('f-login').onsubmit = function (e) {
       e.preventDefault();
       $('l-btn').disabled = true; $('l-btn').textContent = 'Ingresando…'; $('l-av').hidden = false; $('l-txt').textContent = 'Verificando tus datos…';
@@ -53,11 +53,11 @@
       nav += '<button class="nv" data-v="' + k + '">' + IC[k] + NOM[k] + '</button>';
       bn += '<button data-v="' + k + '">' + IC[k] + NOM[k] + '</button>';
     });
-    $('raiz').innerHTML = '<div class="shell"><aside class="side"><div class="marca"><img src="' + (window.LN_RUTA_IMG || '../img/') + 'logo-la-nonna-transp.webp" alt="La Nonna" width="190" height="122"></div><div class="sub-m">Delivery La Nonna</div>' + nav + '<div class="by">by <b>BTo Innova</b></div></aside><div class="cont"><header class="hdr" id="hdr"><h1 class="titulo" id="tit"></h1><span id="est" class="pill pill-g">…</span><button class="btn btn-s btn-sm" id="mut" aria-pressed="false" aria-label="Sonido">🔊</button><button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></header><main class="pagina" id="pag" aria-live="polite"></main></div></div><nav class="bnav" style="grid-template-columns:repeat(4,1fr)">' + bn + '</nav>' +
+    $('raiz').innerHTML = '<div class="shell"><aside class="side"><div class="marca"><img src="' + (window.LN_RUTA_IMG || '../img/') + 'logo-la-nonna-transp.webp" alt="La Nonna" width="190" height="122"></div><div class="sub-m">Delivery La Nonna</div>' + nav + '<div class="by">by <b>BTo Innova soluciones</b></div></aside><div class="cont"><header class="hdr" id="hdr"><h1 class="titulo" id="tit"></h1><span id="est" class="pill pill-g">…</span><button class="btn btn-s btn-sm" id="mut" aria-pressed="false" aria-label="Sonido">' + U.ic('sonido') + '</button><button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button></header><main class="pagina" id="pag" aria-live="polite"></main></div></div><nav class="bnav" style="grid-template-columns:repeat(4,1fr)">' + bn + '</nav>' +
       '<div class="ml-fondo" id="mlf" hidden></div><aside class="ml" id="ml" aria-hidden="true" aria-label="Menú"><div class="ml-cab"><img class="avatar-chef sm" src="' + (window.LN_RUTA_IMG || '../img/') + 'chef-avatar.webp" alt=""><div class="ml-quien"><strong>Administración</strong><span>Delivery La Nonna</span></div><button class="ml-x" id="mlx" aria-label="Cerrar el menú">&times;</button></div>' +
-      AJUSTES.map(function (a) { return '<button class="ml-item" data-v="' + a[0] + '">' + E(a[1]) + '</button>'; }).join('') + '<button class="ml-item ml-salir" id="sal">Salir</button><div class="by" style="margin-top:14px">by <b>BTo Innova</b></div></aside>';
+      AJUSTES.map(function (a) { return '<button class="ml-item" data-v="' + a[0] + '">' + E(a[1]) + '</button>'; }).join('') + '<button class="ml-item ml-salir" id="sal">Salir</button><div class="by" style="margin-top:14px">by <b>BTo Innova soluciones</b></div></aside>';
     document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { ir(b.dataset.v); }; });
-    $('mut').onclick = function () { S.mute = !S.mute; this.textContent = S.mute ? '🔇' : '🔊'; this.setAttribute('aria-pressed', S.mute); };
+    $('mut').onclick = function () { S.mute = !S.mute; this.innerHTML = S.mute ? U.ic('silencio') : U.ic('sonido'); this.setAttribute('aria-pressed', S.mute); };
     $('sal').onclick = salir;
     var menu = function (abrir) { $('ml').classList.toggle('abierto', abrir); $('ml').setAttribute('aria-hidden', !abrir); $('mlf').hidden = !abrir; $('hamb').setAttribute('aria-expanded', abrir); };
     $('hamb').onclick = function () { menu(true); }; $('mlx').onclick = $('mlf').onclick = function () { menu(false); };
@@ -71,7 +71,7 @@
   }
   function pintar() {
     cabecera();
-    var f = { tablero: vTablero, control: vControl, dashboard: vDash, menu: vMenu, clientes: vClientes, pantallas: vPant, clave: vClave, local: vConfig, pedidos: vConfig, mesas: vConfig, alertas: vConfig, fidelidad: vConfig }[S.vista];
+    var f = { tablero: vTablero, control: vControl, dashboard: vDash, menu: vMenu, clientes: vClientes, pantallas: vPant, clave: vClave, local: vConfig, pedidos: vConfig, mesas: vConfig, alertas: vConfig, cobros: vConfig, fidelidad: vConfig }[S.vista];
     var aviso = S.claveProvisoria && S.vista !== 'clave' ? '<div class="info-bloque" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:200px"><b>Tu contraseña es provisoria.</b> Cámbiala por una tuya.</span><button class="btn btn-p btn-sm" data-v="clave">Cambiar ahora</button></div>' : '';
     var y = window.scrollY; $('pag').innerHTML = aviso + f(); window.scrollTo(0, y);
     if (aviso) document.querySelector('#pag [data-v="clave"]').onclick = function () { ir('clave'); };
@@ -103,8 +103,9 @@
   function ir(v) {
     S.vista = v; S.errorVista = ''; pintar();
     if (v === 'tablero') cargarTablero(); else if (v === 'control') cargarControl(); else if (v === 'dashboard') cargarDash(); else if (v === 'menu') cargarMenu();
-    else if (v === 'clientes') cargarClientes(); else if (v === 'pantallas') cargarEnlaces();
+    else if (v === 'clientes') cargarClientes(); else if (v === 'pantallas') cargarEnlaces(); else if (v === 'cobros') cargarCobros();
   }
+  function cargarCobros() { api('/api/admin/webpay').then(function (r) { if (r.ok) { S.wp = r.data; S.errorVista = ''; } else S.errorVista = r.error; if (S.vista === 'cobros') pintar(); }); }
   function cargarComun() {
     return Promise.all([api('/api/admin/config'), api('/api/admin/platos')]).then(function (rs) {
       if (rs[0].status === 401) { pantallaLogin('Tu sesión terminó. Ingresa de nuevo.'); return false; }
@@ -128,7 +129,7 @@
   function mins(iso) { return iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000)) : 0; }
   function tarjeta(p) {
     var m = mins(p.estado === 'solicitado' ? p.solicitado_en : p.estado === 'en_cocina' ? p.cocina_en : p.listo_en), cls = m < 5 ? 'v' : m < 10 ? 'a' : 'r';
-    var s = '<article class="ped"><div class="cab"><span class="numP num">#' + p.numero_diario + '</span><span class="pill ' + (p.origen === 'mesa' ? 'pill-warn' : p.tipo === 'domicilio' ? 'pill-n' : 'pill-g') + '">' + (p.origen === 'mesa' ? '🍽 ' + E(p.nombre_cliente) : p.tipo === 'domicilio' ? (p.ruta_en ? '🛵 En ruta' : 'Despacho') : 'Retiro') + '</span><span class="espera ' + cls + ' num">' + U.duracion(m) + '</span></div><div style="font-weight:600">' + E(p.nombre_cliente) + '</div><ul>';
+    var s = '<article class="ped"><div class="cab"><span class="numP num">#' + p.numero_diario + '</span><span class="pill ' + (p.origen === 'mesa' ? 'pill-warn' : p.tipo === 'domicilio' ? 'pill-n' : 'pill-g') + '">' + (p.origen === 'mesa' ? '' + U.ic('mesa') + ' ' + E(p.nombre_cliente) : p.tipo === 'domicilio' ? (p.ruta_en ? '' + U.ic('moto') + ' En ruta' : 'Despacho') : 'Retiro') + '</span><span class="espera ' + cls + ' num">' + U.duracion(m) + '</span></div><div style="font-weight:600">' + E(p.nombre_cliente) + '</div><ul>';
     p.items.forEach(function (i) { s += '<li>' + i.cantidad + ' × ' + E(i.nombre) + '</li>' + (i.nota ? '<div class="nota">Nota: ' + E(i.nota) + '</div>' : ''); });
     s += '</ul>' + (p.notas ? '<div class="nota">Pedido: ' + E(p.notas) + '</div>' : '');
     if (p.estado === 'listo') s += '<div class="dat">Tel: ' + E(p.telefono) + (p.tipo === 'domicilio' ? '<br>' + E(p.direccion) + (p.referencia ? ' (' + E(p.referencia) + ')' : '') : '<br>Retira en el local') + '<br><b class="num">Total ' + U.clp(p.total) + '</b></div>';
@@ -166,7 +167,7 @@
       U.ZONAS.map(function (z) {
         var ms = mapa.filter(function (m) { return m.zona === z; }); if (!ms.length) return '';
         return '<div class="suave" style="font-size:12px;font-weight:700;margin:10px 0 6px">' + U.zonaNombre(z).toUpperCase() + '</div><div class="mapa-m">' + ms.map(function (m) {
-          return '<div class="mm mm-' + m.color + '" data-cmesa="' + m.id + '" role="button" tabindex="0" style="cursor:pointer" title="' + E(m.motivo || m.fase_texto || NOMC[m.color]) + '"><b>' + m.numero + '</b><small>' + (m.color === 'verde' ? 'libre' : m.color === 'azul' ? 'por limpiar · ' + U.duracion(m.minutos) : (m.fase_corta || '') + ' · ' + U.duracion(m.minutos)) + (m.personas > 1 ? ' · 👥' + m.personas : '') + '</small>' + (admin && m.color === 'azul' ? '<button class="btn btn-s btn-sm" data-climpia="' + m.id + '">Limpia</button>' : '') + '</div>';
+          return '<div class="mm mm-' + m.color + '" data-cmesa="' + m.id + '" role="button" tabindex="0" style="cursor:pointer" title="' + E(m.motivo || m.fase_texto || NOMC[m.color]) + '"><b>' + m.numero + '</b><small>' + (m.color === 'verde' ? 'libre' : m.color === 'azul' ? 'por limpiar · ' + U.duracion(m.minutos) : (m.fase_corta || '') + ' · ' + U.duracion(m.minutos)) + (m.personas > 1 ? ' · ' + U.ic('personas') + '' + m.personas : '') + '</small>' + (admin && m.color === 'azul' ? '<button class="btn btn-s btn-sm" data-climpia="' + m.id + '">Limpia</button>' : '') + '</div>';
         }).join('') + '</div>';
       }).join('') + '</div>';
   }
@@ -179,7 +180,7 @@
       var EST = { solicitado: 'En cola', en_cocina: 'En cocina', listo: 'Listo', entregado: 'Servido', cancelado: 'Cancelado' };
       var s = '<h3 class="titulo" style="font-size:26px;margin-bottom:4px">Mesa ' + m.numero + ' · ' + U.zonaNombre(m.zona) + '</h3><div class="mapa-ley" style="margin-bottom:10px"><span class="mm-' + m.color + '">' + ((m.color === 'naranjo' || m.color === 'lila') && m.fase_texto ? m.fase_texto : NOMC[m.color]) + (m.color !== 'verde' ? ' · ' + U.duracion(m.minutos) : '') + '</span>' + (m.motivo ? '<span style="color:var(--texto)">' + E(m.motivo) + '</span>' : '') + '</div>';
       if (m.alerta) {
-        s += '<div class="err-bloque" style="margin:0 0 10px"><b>⚠ Demorada: ' + E(m.alerta.proceso) + '</b><br>Lleva <b>' + U.duracion(m.alerta.minutos) + '</b> en este proceso y el límite que fijaste es de <b>' + U.duracion(m.alerta.limite) + '</b> (se pasó por ' + U.duracion(m.alerta.minutos - m.alerta.limite) + ').' +
+        s += '<div class="err-bloque" style="margin:0 0 10px"><b>' + U.ic('alerta') + ' Demorada: ' + E(m.alerta.proceso) + '</b><br>Lleva <b>' + U.duracion(m.alerta.minutos) + '</b> en este proceso y el límite que fijaste es de <b>' + U.duracion(m.alerta.limite) + '</b> (se pasó por ' + U.duracion(m.alerta.minutos - m.alerta.limite) + ').' +
           (m.fase === 'comiendo' ? '<br>Revisa si ya terminó y espera la cuenta, o si quiere pedir algo más (con un pedido nuevo el reloj parte de nuevo).' : '') + '</div>';
       } else if (m.fase && m.fase !== 'libre' && m.limite > 0) {
         s += '<div class="info-bloque" style="margin:0 0 10px">Va <b>' + U.duracion(m.minutos) + '</b> en este proceso (' + E(m.fase_texto || '') + '); alerta a los ' + U.duracion(m.limite) + '.</div>';
@@ -247,7 +248,7 @@
   // Tabla de pedidos (la usa "Todos los pedidos de hoy" y el filtro de los contadores)
   function tablaPedidos(lista) {
     return '<div class="scroll-x"><table class="tabla"><thead><tr><th>#</th><th>Tipo</th><th>Dónde está</th><th>Platos</th><th>Personas</th><th>Total</th><th></th></tr></thead><tbody>' + lista.map(function (p) {
-      var tipo = p.origen === 'mesa' ? '🍽 Mesa ' + p.mesa.numero + ' · ' + U.zonaNombre(p.mesa.zona) : p.tipo === 'domicilio' ? '🛵 Envío<br><small>' + E(p.cliente) + ' · ' + E(p.direccion) + '</small>' : '🛍 Retiro<br><small>' + E(p.cliente) + '</small>';
+      var tipo = p.origen === 'mesa' ? '' + U.ic('mesa') + ' Mesa ' + p.mesa.numero + ' · ' + U.zonaNombre(p.mesa.zona) : p.tipo === 'domicilio' ? '' + U.ic('moto') + ' Envío<br><small>' + E(p.cliente) + ' · ' + E(p.direccion) + '</small>' : '' + U.ic('bolsa') + ' Retiro<br><small>' + E(p.cliente) + '</small>';
       var pers = [p.mozo_toma && 'Tomó: ' + E(p.mozo_toma), p.mozo_entrega && 'Sirvió: ' + E(p.mozo_entrega), p.cobrado_por && 'Cobró: ' + E(p.cobrado_por) + ' (' + E(p.cobro_medio) + ')', p.repartidor && 'Reparto: ' + E(p.repartidor)].filter(Boolean).join('<br>') || '—';
       var acc = '';
       if (p.estado !== 'cancelado' && p.estado !== 'entregado') {
@@ -571,8 +572,10 @@
     var c = S.cfg, sec = S.vista;
     if (!c) return S.errorVista ? errBloque(S.errorVista) : '<div class="cargando" aria-busy="true"><i></i></div>';
     var sw = function (id, on, tit, ayuda) { return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0"><span><b>' + tit + '</b>' + (ayuda ? '<div class="suave" style="font-size:12.5px">' + ayuda + '</div>' : '') + '</span><label class="sw"><input type="checkbox" id="' + id + '" ' + (on ? 'checked' : '') + '><i></i></label></div>'; };
+    if (sec === 'cobros' && !S.wp) return S.errorVista ? errBloque(S.errorVista) : '<div class="cargando" aria-busy="true"><i></i></div>';
     var s = '<form class="card" id="f-config" data-sec="' + sec + '" style="max-width:700px" novalidate>';
-    if (sec === 'local') s += '<label class="campo">Nombre que ve el cliente<input id="c_nombre" value="' + E(c.nombre_local) + '" maxlength="60"></label><label class="campo">Dirección<input id="c_dir" value="' + E(c.direccion) + '" maxlength="150"></label><div class="dos-col"><label class="campo">WhatsApp (solo consultas)<input id="c_wa" value="' + E(c.whatsapp) + '" maxlength="20"></label><label class="campo">Horario<input id="c_hor" value="' + E(c.horario) + '" maxlength="200"></label></div><label class="campo">Categorías de la carta (una por línea, en el orden en que se muestran)<textarea id="c_cats" rows="6">' + E((c.categorias || []).join('\n')) + '</textarea></label>';
+    if (sec === 'cobros') s += vCobros();
+    else if (sec === 'local') s += '<label class="campo">Nombre que ve el cliente<input id="c_nombre" value="' + E(c.nombre_local) + '" maxlength="60"></label><label class="campo">Dirección<input id="c_dir" value="' + E(c.direccion) + '" maxlength="150"></label><div class="dos-col"><label class="campo">WhatsApp (solo consultas)<input id="c_wa" value="' + E(c.whatsapp) + '" maxlength="20"></label><label class="campo">Horario<input id="c_hor" value="' + E(c.horario) + '" maxlength="200"></label></div><label class="campo">Categorías de la carta (una por línea, en el orden en que se muestran)<textarea id="c_cats" rows="6">' + E((c.categorias || []).join('\n')) + '</textarea></label>';
     else if (sec === 'pedidos') s += sw('c_ab', c.pedidos_abiertos, 'Recibir pedidos ahora', 'Si lo apagas, el cliente ve “Cerrado”.') + sw('c_de', c.despacho_activo, 'Despacho a domicilio activo', '') +
       '<div class="dos-col"><label class="campo">Costo de despacho (CLP)<input id="c_cos" type="number" min="0" step="100" value="' + c.costo_despacho + '"></label><label class="campo">Pedido mínimo para despacho (CLP)<input id="c_min" type="number" min="0" step="100" value="' + c.pedido_minimo + '"></label></div><label class="campo">Zona de despacho (texto informativo)<input id="c_zona" value="' + E(c.zona_despacho) + '" maxlength="200"></label>';
     else if (sec === 'fidelidad') s += '<p class="suave" style="font-size:13px;margin:0 0 6px">El sistema ya registra por cliente sus pedidos, platos y monto. Aquí escribes la regla que verá el cliente (por ejemplo, qué se premia y cuándo). Los premios se aplican a mano por ahora.</p>' + sw('c_fid', c.fidelidad_activa, 'Mostrar el programa a los clientes', '') + '<label class="campo">Texto del programa<textarea id="c_fidtxt" rows="4" maxlength="500">' + E(c.fidelidad_descripcion) + '</textarea></label>';
@@ -589,9 +592,39 @@
       '<div class="scroll-x"><table class="tabla"><thead><tr><th>Mesa</th><th></th></tr></thead><tbody>' + S.mesas.filter(function (m) { return m.activa; }).sort(function (x, y) { return x.zona === y.zona ? x.numero - y.numero : (x.zona === 'comedor' ? -1 : 1); }).map(function (m) { return '<tr><td><b>' + m.numero + '</b> · ' + U.zonaNombre(m.zona) + '</td><td style="white-space:nowrap"><button type="button" class="btn btn-p btn-sm" data-act="qrMesa" data-id="' + m.id + '">Ver QR</button> <button type="button" class="btn btn-s btn-sm" data-act="nuevoQRMesa" data-id="' + m.id + '">Cambiar</button> <button type="button" class="btn btn-s btn-sm" data-act="quitMesa" data-id="' + m.id + '">Quitar</button></td></tr>'; }).join('') + '</tbody></table></div>';
     return s + '<div id="c_err"></div><button class="btn btn-p" type="submit">Guardar cambios</button></form>';
   }
+  // «Cuenta de cobro»: el dinero entra directo a la cuenta del comercio en Transbank; BTo Innova no interviene en el cobro.
+  function vCobros() {
+    var w = S.wp, com = w.comisiones || {}, prod = w.ambiente === 'PRODUCCION';
+    var pct = function (id, tit, v) { return '<label class="campo">' + tit + ' (%)<input id="' + id + '" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="' + (v == null ? '' : v) + '" placeholder="Sin informar"></label>'; };
+    var s = '<h3 style="margin:0 0 4px">Cuenta que recibe los cobros</h3><p class="suave" style="font-size:13px;margin:0 0 8px">Los pagos con Webpay entran <b>directo a la cuenta de tu comercio en Transbank</b>. Ahora: <span class="pill ' + (prod ? 'pill-ok' : 'pill-warn') + '">' + (prod ? 'Producción · comercio …' + E(w.comercio_final) : w.ambiente === 'INTEGRACION' ? 'Modo de pruebas (no cobra dinero real)' : 'Bloqueado') + '</span></p>' +
+      (w.cobros_en_curso ? '<div class="info-bloque">Hay ' + w.cobros_en_curso + ' cobro(s) en curso: no se puede cambiar la cuenta hasta que terminen.</div>' : '') +
+      '<div class="err-bloque aviso-prod" role="alert"><b>Producción cobra dinero real.</b> Revisa el código de comercio y la llave antes de guardar.</div><label class="campo">Ambiente<select id="w_amb"><option value="INTEGRACION"' + (prod ? '' : ' selected') + '>Pruebas (sin dinero real)</option><option value="PRODUCCION"' + (prod ? ' selected' : '') + '>Producción (cobra dinero real)</option></select></label>' +
+      '<label class="campo">Código de comercio<input id="w_com" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="' + (w.comercio_final ? 'Guardado · termina en ' + E(w.comercio_final) + ' (déjalo vacío para mantenerlo)' : 'Ej.: 597012345678') + '"></label>' +
+      '<label class="campo">Llave secreta<input id="w_llave" type="password" autocomplete="new-password" maxlength="128" placeholder="' + (w.llave_guardada ? 'Guardada (déjala vacía para mantenerla)' : 'Te la entrega Transbank') + '"></label>' +
+      '<label class="campo">Tu clave de administrador (para confirmar el cambio)<input id="w_clave" type="password" autocomplete="current-password" placeholder="Solo si cambias ambiente, código o llave"></label>' +
+      '<p class="suave" style="font-size:12.5px;margin:0 0 10px">Al guardar se prueba con Transbank; si no la reconoce, no se guarda nada. La llave queda solo en el servidor y no se vuelve a mostrar.</p>' +
+      '<h3 style="margin:14px 0 4px">Comisiones de Webpay</h3><p class="suave" style="font-size:13px;margin:0 0 6px">Son las de <b>tu contrato con Transbank</b> (varían por comercio). Anótalas aquí para tenerlas a la vista; no cambian el cobro.</p>' +
+      '<div class="dos-col">' + pct('w_deb', 'Tarjeta de débito', com.debito) + pct('w_cre', 'Tarjeta de crédito', com.credito) + '</div><div class="dos-col">' + pct('w_pre', 'Tarjeta prepago', com.prepago) + '<label class="campo">Cargo fijo por venta (UF)<input id="w_fijo" type="number" inputmode="decimal" min="0" max="1" step="0.0001" value="' + (com.fijo_uf == null ? '' : com.fijo_uf) + '" placeholder="Sin informar"></label></div>';
+    if (w.oneclick && w.oneclick.integrado) s += '<h3 style="margin:14px 0 4px">OneClick</h3><p class="suave" style="font-size:13px;margin:0">Integrado.</p>';   // solo aparece si OneClick está integrado
+    return s;
+  }
+  function guardarCobros(falla, listo) {
+    var num = function (id) { var v = $(id).value; return v === '' ? null : Number(v); };
+    api('/api/admin/webpay/comisiones', { metodo: 'PUT', cuerpo: { debito: num('w_deb'), credito: num('w_cre'), prepago: num('w_pre'), fijo_uf: num('w_fijo') } }).then(function (r) {
+      if (!r.ok) return falla(r);
+      S.wp = r.data;
+      var cambia = $('w_clave').value || $('w_com').value || $('w_llave').value || $('w_amb').value !== (S.wp.ambiente === 'PRODUCCION' ? 'PRODUCCION' : 'INTEGRACION');
+      if (!cambia) return listo();
+      api('/api/admin/webpay/cuenta', { metodo: 'PUT', cuerpo: { ambiente: $('w_amb').value, comercio: $('w_com').value, llave: $('w_llave').value, clave: $('w_clave').value } }).then(function (c) {
+        if (!c.ok) return falla(c);
+        S.wp = c.data; listo();
+      });
+    });
+  }
   function guardarConfig() {
     var sec = $('f-config').dataset.sec, n = function (id) { return Math.max(0, Number($(id).value) || 0); }, listo = function () { U.toast('Guardado'); pintar(); };
-    var falla = function (r) { $('c_err').innerHTML = errBloque(r.error); };
+    var falla = function (r) { $('c_err').innerHTML = errBloque(r.error); $('c_err').scrollIntoView({ block: 'center' }); var cl = sec === 'cobros' && $('w_clave'); if (cl && /clave/i.test(r.error || '')) { cl.setAttribute('aria-invalid', 'true'); cl.style.borderColor = 'var(--err)'; cl.focus({ preventScroll: true }); } };
+    if (sec === 'cobros') { guardarCobros(falla, listo); return; }
     if (sec === 'alertas') {
       var mn = function (id) { return Math.min(1440, Math.max(0, Math.round(Number($(id).value) || 0))); };
       api('/api/admin/config', { metodo: 'PUT', cuerpo: { alerta_mesa_atencion: mn('c_al_at'), alerta_mesa_cocina: mn('c_al_co'), alerta_mesa_listo: mn('c_al_li'), alerta_mesa_comiendo: mn('c_al_cm'), alerta_mesa_limpiar: mn('c_al_ln') } })
@@ -649,7 +682,7 @@
       abrirModal('<h3 class="titulo" style="font-size:26px">Cancelar pedido #' + pc.numero + '</h3><p>Los cupos de los platos se devuelven.</p><label class="campo">Motivo (opcional)<input id="m_cancel" maxlength="200"></label><div class="dos-col" style="margin-top:10px"><button class="btn btn-s" data-act="cerrar">Volver</button><button class="btn btn-d" data-act="cancelarC" data-id="' + E(pc.id) + '">Cancelar pedido</button></div>');
     }
     else if (d.act === 'cancelarC') api('/api/admin/pedidos/' + encodeURIComponent(d.id) + '/cancelar', { metodo: 'POST', cuerpo: { motivo: $('m_cancel') ? $('m_cancel').value : '' } }).then(function (r) { cerrarModal(); U.toast(r.ok ? 'Pedido cancelado' : r.error); cargarControl(); });
-    else if (d.ccobrar) abrirModal('<h3 class="titulo" style="font-size:26px">Registrar cobro</h3><p>¿Cómo pagó el cliente?</p><div class="dos-col"><button class="btn btn-p" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="efectivo">💵 Efectivo</button><button class="btn btn-p" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="tarjeta">💳 Tarjeta (posnet)</button></div><div style="margin-top:8px"><button class="btn btn-p btn-bloque" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="transferencia">🏦 Transferencia</button></div><div style="margin-top:8px"><button class="btn btn-s btn-bloque" data-act="cerrar">Volver</button></div>');
+    else if (d.ccobrar) abrirModal('<h3 class="titulo" style="font-size:26px">Registrar cobro</h3><p>¿Cómo pagó el cliente?</p><div class="dos-col"><button class="btn btn-p" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="efectivo">Efectivo</button><button class="btn btn-p" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="tarjeta">Tarjeta (posnet)</button></div><div style="margin-top:8px"><button class="btn btn-p btn-bloque" data-act="cobrarC" data-id="' + E(d.ccobrar) + '" data-medio="transferencia">Transferencia</button></div><div style="margin-top:8px"><button class="btn btn-s btn-bloque" data-act="cerrar">Volver</button></div>');
     else if (d.act === 'cobrarC') api('/api/admin/pedidos/' + encodeURIComponent(d.id) + '/cobrar', { metodo: 'POST', cuerpo: { medio: d.medio, persona: 'admin' } }).then(function (r) { cerrarModal(); U.toast(r.ok ? 'Cobro registrado' : r.error); cargarControl(); });
     else if (d.act === 'cerrar') cerrarModal();
     else if (d.act === 'cancelar') api('/api/admin/pedidos/' + encodeURIComponent(d.id) + '/cancelar', { metodo: 'POST', cuerpo: { motivo: $('m_cancel') ? $('m_cancel').value : '' } }).then(function (r) { cerrarModal(); U.toast(r.ok ? 'Pedido cancelado, cupos devueltos' : r.error); cargarTablero(); });

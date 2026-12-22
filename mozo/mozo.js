@@ -21,15 +21,15 @@
       s += '<div class="m-zona">' + U.zonaNombre(z) + '</div><div class="m-mesas">' + ms.map(function (x) {
         var ps = D.pedidos.filter(function (p) { return p.mesa && p.mesa.numero === x.numero; }), hay = ps.length, lista = ps.some(function (p) { return p.estado === 'listo'; }), esp = D.esperando.indexOf(x.id) >= 0;
         var mp = (D.mapa || []).filter(function (q) { return q.id === x.id; })[0] || { color: 'verde', minutos: 0 };
-        return '<button data-mesa="' + x.id + '" class="mm mm-' + mp.color + '" aria-pressed="' + (mesa === x.id) + '">' + x.numero + '<small>' + (mp.color === 'azul' ? 'por limpiar' : mp.color === 'verde' ? 'libre' : mp.fase_corta) + (mp.color !== 'verde' ? ' · ' + U.duracion(mp.minutos) : '') + (mp.personas > 1 ? ' · 👥' + mp.personas : '') + '</small></button>';
+        return '<button data-mesa="' + x.id + '" class="mm mm-' + mp.color + '" aria-pressed="' + (mesa === x.id) + '">' + x.numero + '<small>' + (mp.color === 'azul' ? 'por limpiar' : mp.color === 'verde' ? 'libre' : mp.fase_corta) + (mp.color !== 'verde' ? ' · ' + U.duracion(mp.minutos) : '') + (mp.personas > 1 ? ' · ' + U.ic('personas') + '' + mp.personas : '') + '</small></button>';
       }).join('') + '</div>';
     });
     if (!D.mesas.length) return '<div class="m-vacio">El local aún no cargó las mesas. Se hace en Admin → Configuración.</div>';
     if (!mesa) return s + '<p class="m-vacio">Toca una mesa para tomar su pedido.</p>';
     var mm = D.mesas.filter(function (x) { return x.id === mesa; })[0];
     var espM = D.esperando.indexOf(mesa) >= 0, mpS = (D.mapa || []).filter(function (q) { return q.id === mesa; })[0];
-    if (mpS && mpS.color === 'azul') s += '<div class="m-acc" style="margin-top:14px"><button class="m-btn" data-limpia="1">🧽 Mesa limpia: queda disponible</button></div>';
-    s += '<div class="m-acc" style="margin-top:14px">' + (espM ? '<button class="m-btn sec" data-liberar="1">Se fue sin pedir: liberar mesa</button><button class="m-btn sec" data-llegada="anular">Anular llegada (mesa equivocada)</button>' : '<button class="m-btn sec" data-llegada="1">🪑 Llegó cliente a la mesa</button>') + '</div>';
+    if (mpS && mpS.color === 'azul') s += '<div class="m-acc" style="margin-top:14px"><button class="m-btn" data-limpia="1">' + U.ic('check') + ' Mesa limpia: queda disponible</button></div>';
+    s += '<div class="m-acc" style="margin-top:14px">' + (espM ? '<button class="m-btn sec" data-liberar="1">Se fue sin pedir: liberar mesa</button><button class="m-btn sec" data-llegada="anular">Anular llegada (mesa equivocada)</button>' : '<button class="m-btn sec" data-llegada="1">' + U.ic('mesa') + ' Llegó cliente a la mesa</button>') + '</div>';
     s += '<div class="card-m" style="margin-top:14px"><h3>Pedido · Mesa ' + mm.numero + ' (' + U.zonaNombre(mm.zona) + ')</h3>';
     if (!D.menu.length) s += '<div class="suave">Hoy no hay platos habilitados en el menú.</div>';
     D.menu.forEach(function (p) {
@@ -56,7 +56,7 @@
           s += '<div class="m-plato"><div><div class="n">' + E(i.nombre) + '</div><div class="p">' + i.pendientes + ' por cobrar · ' + U.clp(i.precio) + ' c/u</div></div><div class="m-cant"><button data-sq="-1" data-si="' + i.item_id + '" data-smax="' + i.pendientes + '">−</button><b>' + q + '</b><button data-sq="1" data-si="' + i.item_id + '" data-smax="' + i.pendientes + '">+</button></div></div>'; });
         var resto = pend.reduce(function (a, i) { return a + i.pendientes * i.precio; }, 0);
         s += '<div style="font-weight:800;margin:6px 0">' + (tsel ? 'Cobrar lo marcado: ' + U.clp(tsel) : 'Cobrar todo lo pendiente: ' + U.clp(resto)) + '</div>';
-        s += '<div class="m-medios">' + D.medios.map(function (md) { return '<button data-medio="' + md + '" data-id="' + E(p.id) + '">' + { efectivo: '💵 Efectivo', tarjeta: '💳 Tarjeta (posnet)', transferencia: '🏦 Transferencia' }[md] + '</button>'; }).join('') + '</div></div>';
+        s += '<div class="m-medios">' + D.medios.map(function (md) { return '<button data-medio="' + md + '" data-id="' + E(p.id) + '">' + { efectivo: 'Efectivo', tarjeta: 'Tarjeta (posnet)', transferencia: 'Transferencia' }[md] + '</button>'; }).join('') + '</div></div>';
       }
       return s + '</div>';
     }).join('');
@@ -66,9 +66,9 @@
     var foco = document.activeElement && (document.activeElement.id === 'persona' || document.activeElement.id === 'notas') ? document.activeElement.id : '';
     var y = window.scrollY;
     var nListos = D.pedidos.filter(function (p) { return p.estado === 'listo'; }).length;
-    var s = '<header class="m-top"><div style="background:#fff;border-radius:10px;padding:4px 8px">' + U.logo(30, true) + '</div><h1 class="titulo">Atención en mesas</h1>' + (red ? '<span class="pill pill-err">' + E(red) + '</span>' : '') + '<button id="turno" title="Cerrar mi turno en este dispositivo">👤 ' + E(persona) + '</button><button id="escanear" aria-label="Escanear QR del cliente">📷</button><button id="mut" aria-pressed="' + mute + '" aria-label="Sonido">' + (mute ? '🔇' : '🔊') + '</button></header>';
+    var s = '<header class="m-top"><div style="background:#fff;border-radius:10px;padding:4px 8px">' + U.logo(30, true) + '</div><h1 class="titulo">Atención en mesas</h1>' + (red ? '<span class="pill pill-err">' + E(red) + '</span>' : '') + '<button id="turno" title="Cerrar mi turno en este dispositivo">' + U.ic('usuario') + ' ' + E(persona) + '</button><button id="escanear" aria-label="Escanear QR del cliente">' + U.ic('camara') + '</button><button id="mut" aria-pressed="' + mute + '" aria-label="Sonido">' + (mute ? U.ic('silencio') : U.ic('sonido')) + '</button></header>';
     s += '<div class="m-banda"><b>ATENCIÓN MESAS</b><span>Toma pedidos, sirve y cobra en la mesa</span></div>';
-    if (aviso) s += '<div class="m-alerta" role="alert">🔔 ' + E(aviso) + '</div>';
+    if (aviso) s += '<div class="m-alerta" role="alert">' + U.ic('campana') + ' ' + E(aviso) + '</div>';
     s += '<div class="m-body">';
     s += '<div class="m-tabs"><button data-tab="mesas" aria-pressed="' + (tab === 'mesas') + '">Mesas</button><button data-tab="pedidos" aria-pressed="' + (tab === 'pedidos') + '">Pedidos (' + D.pedidos.length + ')' + (nListos ? ' · ' + nListos + ' listo' + (nListos > 1 ? 's' : '') : '') + '</button></div>';
     s += tab === 'mesas' ? vMesas() : vPedidos();
@@ -135,7 +135,7 @@
     if (t.closest('#escanear')) {
       if (!nombreOk()) return;
       window.LNEscaner.abrir('QR del cliente (pagó en la app)', function (codigo) {
-        return L.api('/api/pantalla/escanear', { metodo: 'POST', pantalla: TOKEN, cuerpo: { codigo: codigo, persona: persona } }).then(function (r) { if (r.ok) cargar(); return { ok: r.ok, texto: r.ok ? '✓ Pedido #' + r.data.numero + ' · ' + r.data.nombre + ' finalizado' : r.error }; });
+        return L.api('/api/pantalla/escanear', { metodo: 'POST', pantalla: TOKEN, cuerpo: { codigo: codigo, persona: persona } }).then(function (r) { if (r.ok) cargar(); return { ok: r.ok, texto: r.ok ? 'Pedido #' + r.data.numero + ' · ' + r.data.nombre + ' finalizado' : r.error }; });
       });
     }
   });

@@ -24,9 +24,12 @@
 .mm{border-radius:14px;padding:8px 4px;text-align:center;color:#fff;font-weight:700;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .mm b{font-size:24px;line-height:1}.mm small{font-size:11px;font-weight:600;opacity:.95}
 .mm .btn{margin-top:4px;padding:3px 8px;min-height:28px;font-size:12px}
-.mm-verde{background:#1f9d55}.mm-naranjo{background:#F08C00}.mm-lila{background:#7E57C2}.mm-rojo{background:#D32F2F;animation:mmrojo 1s infinite}.mm-azul{background:#1E63D0}
+.mm-verde{background:#1B7F46}.mm-naranjo{background:#B35C00}.mm-lila{background:#7E57C2}.mm-rojo{background:#D32F2F;animation:mmrojo 1s infinite}.mm-azul{background:#1E63D0}
 @keyframes mmrojo{50%{background:#ff5252}}
-.mapa-ley{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.mapa-ley span{color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.mm-rojo{animation:none}}
+.aviso-prod{display:none}
+#f-config:has(#w_amb option[value="PRODUCCION"]:checked) .aviso-prod{display:block}
+.mapa-ley{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.mapa-ley span{color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}
 .control-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .control-k .kc{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:10px;text-align:center}
 .control-k .kc b{display:block;font-size:28px;color:var(--marino)}.control-k .kc span{font-size:12px;color:var(--suave,#5b6784);font-weight:600}
@@ -60,5 +63,12 @@
 .vars{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .vars .vu{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#F4F6FA;border-radius:10px;padding:8px 10px}
 .vars .vu b{flex:0 0 100%;font-size:12.5px;color:var(--marino)}
-.vars label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--suave,#5b6784);flex:1 1 130px}
-.vars select{font:inherit;font-size:14px;font-weight:500;color:var(--marino);border:1.5px solid var(--borde);border-radius:8px;padding:7px 8px;background:#fff;min-height:38px}
+.vars label{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600;color:var(--suave,#5b6784);flex:1 1 130px}
+.vars select{font:inherit;font-size:15px;font-weight:500;color:var(--marino);border:1.5px solid var(--borde);border-radius:8px;padding:7px 8px;background:#fff;min-height:44px}
+
+/* ===== Acabado (22-dic): activación del equipo. Una acción principal (escanear) y una secundaria (código). ===== */
+.eq-campo{font-size:15px;margin:20px 0 6px;color:#4A4438}
+.eq-campo input{border:1.5px solid #E3D9C9;background:#fff}
+.eq-btn{margin-top:12px}
+.eq-btn:nth-of-type(2){background:#fff;color:#8A4A22;border:2px solid #B5652E}
+.eq-sub{font-size:16px;line-height:1.4}

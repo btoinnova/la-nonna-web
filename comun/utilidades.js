@@ -37,10 +37,25 @@
   /* Zonas posibles de un local; el dueño elige cuáles tiene (Admin ☰ → Mesas). */
   var ZONAS = ['comedor', 'patio', 'piso1', 'piso2'], ZONA_NOM = { comedor: 'Comedor', patio: 'Patio', piso1: 'Primer piso', piso2: 'Segundo piso' };
   function zonaNombre(z) { return ZONA_NOM[z] || 'Comedor'; }
+  /* Íconos de trazo (un solo estilo, hereda el color del texto). Reemplazan a los emojis. */
+  var IC = {
+    sonido: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+    silencio: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+    usuario: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/>',
+    camara: '<path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/>',
+    mesa: '<path d="M3.5 9h17M6 9v10M18 9v10M5 5.5h14l1.5 3.5h-17z"/>',
+    moto: '<circle cx="6" cy="16.5" r="3"/><circle cx="18" cy="16.5" r="3"/><path d="M6 16.5l3.5-7h4l2.5 7M9.5 9.5L8 7H5.5M13.5 9.5l1-3H17"/>',
+    bolsa: '<path d="M5 8h14l-1.4 11a1.8 1.8 0 0 1-1.8 1.6H8.2A1.8 1.8 0 0 1 6.4 19L5 8zM9 8a3 3 0 0 1 6 0"/>',
+    personas: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-4.8 6-4.8s5.4 1.6 6 4.8M16 5.6a3.2 3.2 0 0 1 0 5.8M18 14.9c1.6.6 2.7 2 3 4.6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    alerta: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+    campana: '<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>'
+  };
+  function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
   /* Duraciones siempre en minutos y horas: 45 min · 2 h · 6 h 30 min (nunca "390 min"). */
   function duracion(min) {
     var v = Number(min) || 0; if (v < 60) return (Math.round(v) === v ? v : String(Math.round(v * 10) / 10).replace('.', ',')) + ' min';
-    var m = Math.round(v), h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r + ' min' : '');
+    var m = Math.round(v), h = Math.floor(m / 60), r = m % 60; if (h >= 48) { var d = Math.floor(h / 24); return d + ' d' + (h % 24 ? ' ' + (h % 24) + ' h' : ''); } return h + ' h' + (r ? ' ' + r + ' min' : '');
   }
   /* Elecciones de un plato (las define el dueño): una línea por grupo, "Entrada: Ensalada, Consomé". Se elige una por unidad pedida. */
   function parseVar(t) {
@@ -65,5 +80,5 @@
   }
   /* Guarda una elección en el mapa vars[platoId][unidad][grupo] a partir del valor "plato|unidad|grupo". */
   function varSet(mapa, clave, valor) { var k = clave.split('|'); var a = (mapa[k[0]] = mapa[k[0]] || []); a[+k[1]] = a[+k[1]] || []; a[+k[1]][+k[2]] = +valor; }
-  w.U = { parseVar: parseVar, varHtml: varHtml, varNota: varNota, varSet: varSet, duracion: duracion, ZONAS: ZONAS, zonaNombre: zonaNombre, clp: clp, esc: esc, fechaLarga: fechaLarga, fechaCorta: fechaCorta, sumarDias: sumarDias, partes: partes, toast: toast, beep: beep, platoArte: platoArte, logo: logo, copiar: copiar, MESES: MESES };
+  w.U = { ic: ic, parseVar: parseVar, varHtml: varHtml, varNota: varNota, varSet: varSet, duracion: duracion, ZONAS: ZONAS, zonaNombre: zonaNombre, clp: clp, esc: esc, fechaLarga: fechaLarga, fechaCorta: fechaCorta, sumarDias: sumarDias, partes: partes, toast: toast, beep: beep, platoArte: platoArte, logo: logo, copiar: copiar, MESES: MESES };
 })(window);

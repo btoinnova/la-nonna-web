@@ -13,6 +13,12 @@
     if (m) { S.mesa = { codigo: m[1].toUpperCase(), fecha: hoyCL }; L.guardarLocal('ln_c_mesa', S.mesa); history.replaceState(null, '', location.pathname); S.mesaRecienEscaneada = true; }
     else { var g = L.leerLocal('ln_c_mesa', null); if (g && g.fecha === hoyCL) S.mesa = g; }
   })();
+  (function () {                                                         // vuelta desde Webpay
+    var w = /[?&]webpay=([a-z]+)/.exec(location.search || ''), ped = /[?&]pedido=([0-9a-f-]{36})/.exec(location.search || '');
+    if (!w) return;
+    if (ped) { S.pedidoId = ped[1]; L.guardarLocal('ln_c_pedido', S.pedidoId); }
+    S.tab = 'seguim'; S.avisoWebpay = w[1]; history.replaceState(null, '', location.pathname + location.hash);
+  })();
   var firmaVista = '', ticks = 0;
   var ETAPAS = [['solicitado', 'Recibido'], ['en_cocina', 'En preparación'], ['listo', 'Listo'], ['entregado', 'Entregado']];
   var MSG = { solicitado: 'Recibimos tu pedido y ya está ingresado.', en_cocina: 'Estamos preparando tu pedido.', listo: 'Tu pedido está listo.', en_camino: 'Tu pedido va en camino.', entregado: 'Pedido entregado. Gracias por elegirnos.' };
@@ -78,7 +84,7 @@
   function bandaMesa() {
     if (!S.mesa) return '';
     var m = S.mesaInfo, cta = m ? m.cuenta.por_pagar : 0;
-    var s = '<div class="mesa-banda"><div class="mb-t">🍽 Estás en la <b>Mesa ' + (m ? m.mesa.numero + ' · ' + U.zonaNombre(m.mesa.zona) : '…') + '</b></div>';
+    var s = '<div class="mesa-banda"><div class="mb-t">' + U.ic('mesa') + ' Estás en la <b>Mesa ' + (m ? m.mesa.numero + ' · ' + U.zonaNombre(m.mesa.zona) : '…') + '</b></div>';
     s += enMesaSinPedir() ? '<p>Mira el menú con calma: <b>tu pedido lo toma el mozo</b>.</p>' : '<p>Puedes pedir desde aquí y pagar con la app: te lo llevamos a la mesa.</p>';
     s += '<button class="btn btn-p btn-bloque" data-act="cuentaMesa">Ver la cuenta de mi mesa' + (cta ? ' · <span class="num">' + U.clp(cta) + '</span>' : '') + '</button>';
     if (!S.cliente) s += '<div class="mb-app"><b>Llévate La Nonna en tu teléfono.</b> Crea tu cuenta y pide delivery o retiro cuando quieras; tus compras suman al programa de fidelidad.<div class="mb-acc"><button class="btn btn-s btn-sm" data-act="aCuenta">Crear mi cuenta</button>' + (!L.MODO_APK && S.apkUrl ? '<a class="btn btn-s btn-sm" href="' + E(S.apkUrl) + '">Descargar la app (Android)</a>' : '') + '</div></div>';
@@ -131,7 +137,7 @@
   function pie() {
     var wa = digitos(local().whatsapp);
     return (wa ? '<a class="dudas" target="_blank" rel="noopener" href="https://wa.me/' + wa + (S.pedido && S.pedido.numero ? '?text=' + encodeURIComponent('Consulta sobre pedido #' + S.pedido.numero) : '') + '">¿Dudas? Escríbenos</a>' : '') +
-      '<div class="by">by <b>BTo Innova</b></div>';
+      '<div class="by">by <b>BTo Innova soluciones</b></div>';
   }
   function foto(p) {
     var insignia = p.giro ? '<span class="g360">360°</span>' : '';
@@ -218,7 +224,7 @@
       s += '<div class="item-c"><div class="r1"><span>' + E(p.nombre) + '</span><span class="num">' + U.clp(precioDe(p) * S.carrito[k].c) + '</span></div><div class="r2"><span class="step"><button data-act="menos" data-id="' + k + '" aria-label="Quitar uno">−</button><span class="num" aria-live="polite">' + S.carrito[k].c + '</span><button data-act="mas" data-id="' + k + '" aria-label="Agregar uno" ' + (S.carrito[k].c >= maxDe(p) ? 'disabled' : '') + '>+</button></span><button class="quitar" data-act="quitar" data-id="' + k + '">Quitar plato</button></div>' + U.varHtml(p, S.carrito[k].c, S.carrito[k].vars) + '<input data-nota="' + k + '" placeholder="Nota para este plato (ej. sin cebolla)" value="' + E(S.carrito[k].nota || '') + '" maxlength="120" aria-label="Nota para ' + E(p.nombre) + '"></div>';
     });
     if (S.mesa && S.mesaInfo && S.mesaInfo.cliente_pide) {
-      s += '</div><div class="ok-bloque">🍽 Pedido para la <b>Mesa ' + S.mesaInfo.mesa.numero + '</b>: pagas con la app y te lo llevamos a la mesa.</div><div class="card"><div class="lin tot"><span>Total</span><span class="num">' + U.clp(sub) + '</span></div></div>';
+      s += '</div><div class="ok-bloque">' + U.ic('mesa') + ' Pedido para la <b>Mesa ' + S.mesaInfo.mesa.numero + '</b>: pagas con la app y te lo llevamos a la mesa.</div><div class="card"><div class="lin tot"><span>Total</span><span class="num">' + U.clp(sub) + '</span></div></div>';
       return s + '<div class="barra"><button class="btn btn-p btn-bloque" data-act="pagar" ' + (!l.pedidos_abiertos || S.enviando ? 'disabled' : '') + '>' + (S.enviando ? 'Creando tu pedido…' : 'Continuar al pago · <span class="num">' + U.clp(sub) + '</span>') + '</button></div>' + pie();
     }
     s += '</div><div class="seg"><button data-act="tipo" data-v="retiro" class="' + (S.tipo === 'retiro' ? 'on' : '') + '">Retiro en local<small>Sin costo</small></button><button data-act="tipo" data-v="domicilio" ' + (l.despacho_activo ? '' : 'disabled') + ' class="' + (S.tipo === 'domicilio' ? 'on' : '') + '">Envío a domicilio<small>' + (l.despacho_activo ? U.clp(l.costo_despacho) + ' · mín. ' + U.clp(l.pedido_minimo) : 'No disponible hoy') + '</small></button></div>';
@@ -244,7 +250,7 @@
   function crearPedido() {
     var enMesa = S.mesa && S.mesaInfo && S.mesaInfo.cliente_pide;
     leerCampos();
-    if (!enMesa && !validar()) { render(); U.toast('Revisa los datos marcados'); return; }
+    if (!enMesa && !validar()) { render(); U.toast('Revisa los datos marcados'); var er = document.querySelector('.err-txt'); if (er) { er.scrollIntoView({ block: 'center' }); var ci = er.closest('.campo'); ci = ci && ci.querySelector('input'); if (ci) ci.focus({ preventScroll: true }); } return; }
     S.enviando = true; render();
     L.guardarLocal('ln_c_datos', S.datos);
     var items = Object.keys(S.carrito).map(function (k) { var pl = plato(k), el = pl ? U.varNota(pl, S.carrito[k].c, S.carrito[k].vars) : ''; return { plato_id: +k, cantidad: S.carrito[k].c, nota: [el, S.carrito[k].nota || ''].filter(Boolean).join(' — ').slice(0, 300) }; });
@@ -268,13 +274,13 @@
     var s = '', idx = etapas.map(function (e) { return e[0]; }).indexOf(p.en_camino ? 'en_camino' : p.estado);
     s += '<p class="sub" style="margin:0">Pedido</p><div class="nped titulo">' + (p.numero ? '#' + p.numero : 'por pagar') + '</div><div style="margin:8px 0 2px"><span class="pill pill-n">' + (p.tipo === 'domicilio' ? 'Envío a domicilio' : 'Retiro en local') + '</span></div>';
     if (p.estado === 'pendiente_pago') {
-      s += '<div class="card" style="margin-top:12px;text-align:center"><div class="suave" style="font-size:13px">Falta pagar</div><div class="num" style="font-size:34px;font-weight:700">' + U.clp(p.total) + '</div><div class="cuenta num" id="cta">' + mmss(restante(p)) + '</div><p class="sub" style="margin:-4px 0 12px">Tiempo restante: pasado ese plazo el pedido se anula y se liberan los platos.</p><button class="btn btn-p btn-bloque" data-act="pagarAhora">Pagar (modo de prueba)</button><p class="sub" style="margin:8px 0 0;font-size:12px">El pago real con Mercado Pago aún no está conectado.</p></div>';
+      s += '<div class="card" style="margin-top:12px;text-align:center"><div class="suave" style="font-size:13px">Falta pagar</div><div class="num" style="font-size:34px;font-weight:700">' + U.clp(p.total) + '</div><div class="cuenta num" id="cta">' + mmss(restante(p)) + '</div><p class="sub" style="margin:-4px 0 12px">Tiempo restante: pasado ese plazo el pedido se anula y se liberan los platos.</p>' + (local().webpay ? '<button class="btn btn-p btn-bloque" data-act="pagarWebpay">Pagar con Webpay</button><p class="sub" style="margin:8px 0 0;font-size:12px">Tarjeta de crédito o débito. Ambiente de pruebas: usa las tarjetas de prueba de Transbank.</p>' : '<button class="btn btn-p btn-bloque" data-act="pagarAhora">Pagar (modo de prueba)</button><p class="sub" style="margin:8px 0 0;font-size:12px">El pago real con Mercado Pago aún no está conectado.</p>') + '</div>';
     } else if (p.estado === 'pago_fallido') {
       s += '<div class="err-bloque" style="margin-top:12px"><b>El pago no se completó a tiempo.</b> El pedido se anuló y no se cobró nada.</div>';
     } else if (p.estado === 'cancelado') {
       s += '<div class="err-bloque" style="margin-top:12px"><b>Pedido cancelado por el local.</b> Si ya pagaste, te contactaremos para el reembolso.</div>';
     } else {
-      s += '<div class="pasos">' + etapas.map(function (e, i) { return '<div class="paso ' + (i < idx ? 'hecho' : i === idx ? 'act' : '') + '"><i>' + (i < idx ? '✓' : i + 1) + '</i>' + (e[0] === 'listo' ? (p.tipo === 'domicilio' ? 'Listo para enviar' : 'Listo para retirar') : e[1]) + '</div>'; }).join('') + '</div>';
+      s += '<div class="pasos">' + etapas.map(function (e, i) { return '<div class="paso ' + (i < idx ? 'hecho' : i === idx ? 'act' : '') + '"><i>' + (i < idx ? U.ic('check') : i + 1) + '</i>' + (e[0] === 'listo' ? (p.tipo === 'domicilio' ? 'Listo para enviar' : 'Listo para retirar') : e[1]) + '</div>'; }).join('') + '</div>';
       s += '<div class="card" style="margin-top:12px"><b>' + (p.en_camino ? MSG.en_camino : MSG[p.estado]) + '</b>' + (p.estado === 'listo' && !p.en_camino ? '<p class="sub" style="margin:4px 0 0">' + (p.tipo === 'domicilio' ? 'Sale en breve a tu dirección.' : 'Puedes pasar a retirarlo.') + '</p>' : '') + '</div>';
       if (p.codigo && p.estado !== 'entregado' && window.qrcode) {
         var q = window.qrcode(0, 'M'); q.addData(p.codigo); q.make();
@@ -286,6 +292,15 @@
     s += '<div class="lin tot"><span>Total</span><span class="num">' + U.clp(p.total) + '</span></div></div>';
     if (['entregado', 'cancelado', 'pago_fallido'].indexOf(p.estado) >= 0) s += '<div style="margin-top:12px"><button class="btn btn-p btn-bloque" data-act="nuevo">Hacer otro pedido</button></div>';
     return s + pie();
+  }
+  // Webpay: el servidor crea el cobro y devuelve la dirección de Transbank y el token; el navegador va a Webpay por POST (token_ws). El monto lo fija el servidor.
+  function pagarWebpay() {
+    L.api('/api/pedidos/' + encodeURIComponent(S.pedidoId) + '/webpay', { metodo: 'POST' }).then(function (r) {
+      if (!r.ok) { U.toast(r.error); return; }
+      if (r.data.token && r.data.url) { var f = document.createElement('form'); f.method = 'POST'; f.action = r.data.url; var i = document.createElement('input'); i.type = 'hidden'; i.name = 'token_ws'; i.value = r.data.token; f.appendChild(i); document.body.appendChild(f); f.submit(); return; }
+      U.toast(r.data.estado === 'solicitado' ? 'Pago aprobado. Pedido #' + r.data.numero + ' recibido' : 'Estado: ' + r.data.estado);
+      cargarPedido();
+    });
   }
   function pagarAhora() {
     L.api('/api/pedidos/' + encodeURIComponent(S.pedidoId) + '/verificar-pago', { metodo: 'POST', cuerpo: { simular: 'aprobado' } }).then(function (r) {
@@ -427,6 +442,7 @@
     else if (a === 'tipo') { leerCampos(); S.tipo = t.dataset.v; render(); }
     else if (a === 'pagar') crearPedido();
     else if (a === 'pagarAhora') pagarAhora();
+    else if (a === 'pagarWebpay') pagarWebpay();
     else if (a === 'modo') { S.modoCuenta = t.dataset.v; S.errCuenta = ''; S.okCuenta = ''; render(); }
     else if (a === 'salir') salir();
     else if (a === 'repetir') repetir(+t.dataset.i);
@@ -472,5 +488,7 @@
   fetch((window.LN_API_BASE || '') + '/apk/version-cliente.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { if (v && v.url) { S.apkUrl = (window.LN_API_BASE || '') + v.url; render(); } }).catch(function () { /* sin app publicada */ });
   Promise.all([cargarMenu().then(paso), cargarCuenta().then(paso), cargarPedido().then(paso)]).then(function () { setTimeout(quitarSplash, Math.max(0, 1300 - (Date.now() - inicio))); });
   setTimeout(function () { if ($('splash')) quitarSplash(); }, 4000);
+  var AVISO_WEBPAY = { ok: 'Pago aprobado. Recibimos tu pedido.', rechazado: 'El pago fue rechazado. Puedes intentarlo de nuevo.', abortado: 'Cancelaste el pago. Puedes intentarlo de nuevo.', reembolsado: 'El pedido había vencido: te devolvimos el dinero.', revisar: 'Estamos revisando tu pago; te avisaremos.', procesando: 'Estamos confirmando tu pago…', error: 'No pudimos confirmar el pago. Revisa tu pedido.' };
+  if (S.avisoWebpay) setTimeout(function () { U.toast(AVISO_WEBPAY[S.avisoWebpay] || AVISO_WEBPAY.error); }, 1500);
   render();
 })();

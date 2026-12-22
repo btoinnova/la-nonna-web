@@ -26,7 +26,8 @@ body{background:#0F1A3D;color:#fff;min-height:100vh}
 @media(max-width:600px){
   .p-top{gap:8px;padding:8px 12px;flex-wrap:nowrap}
   .p-top img{max-height:34px;width:auto}
-  .p-top h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .p-top h1{font-size:19px;white-space:normal;line-height:1.1;min-width:0;overflow-wrap:normal}
+  .p-top>div:first-child{display:none}
   .p-top .reloj{font-size:15px;white-space:nowrap}
   .p-top button{padding:6px 9px;min-height:36px;font-size:12px;white-space:nowrap}
   .p-body{padding:12px 12px 30px}

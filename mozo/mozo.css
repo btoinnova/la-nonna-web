@@ -41,7 +41,7 @@ body{background:#0F1A3D;color:#fff;min-height:100vh}
 .m-mesas button.mm small{color:#fff}
 .m-mesas button[aria-pressed="true"]{outline:4px solid #fff;outline-offset:2px}
 .mapa-ley span{color:#fff}
-.m-mesas button.mm-verde{background:#1f9d55}.m-mesas button.mm-naranjo{background:#F08C00}.m-mesas button.mm-lila{background:#7E57C2}.m-mesas button.mm-azul{background:#1E63D0}
+.m-mesas button.mm-verde{background:#1B7F46}.m-mesas button.mm-naranjo{background:#B35C00}.m-mesas button.mm-lila{background:#7E57C2}.m-mesas button.mm-azul{background:#1E63D0}
 .m-mesas button.mm-rojo{background:#D32F2F;animation:mmrojo 1s infinite}
 
 /* ===== Tema claro y cálido del personal (más amable que el azul oscuro con amarillo): crema, blanco y cobre de los platos ===== */

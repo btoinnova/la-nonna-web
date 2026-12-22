@@ -14,8 +14,8 @@
   function mins(iso) { return iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000)) : 0; }
   function visible(p) { return datos.paso !== 2 || filtro === 'ambos' || (filtro === 'mesas') === (p.origen === 'mesa'); }
   function etiqueta(p) {
-    if (p.origen === 'mesa') return '<span class="pill pill-n">🍽 Mesa ' + p.mesa.numero + ' · ' + U.zonaNombre(p.mesa.zona) + '</span>';
-    return '<span class="pill ' + (p.tipo === 'domicilio' ? 'pill-n' : 'pill-g') + '">' + (p.tipo === 'domicilio' ? '🛵 Despacho' : '🛍 Retiro') + '</span>';
+    if (p.origen === 'mesa') return '<span class="pill pill-n">' + U.ic('mesa') + ' Mesa ' + p.mesa.numero + ' · ' + U.zonaNombre(p.mesa.zona) + '</span>';
+    return '<span class="pill ' + (p.tipo === 'domicilio' ? 'pill-n' : 'pill-g') + '">' + (p.tipo === 'domicilio' ? '' + U.ic('moto') + ' Despacho' : '' + U.ic('bolsa') + ' Retiro') + '</span>';
   }
   function tarjeta(p, boton) {
     var ref = p.cocina_en && datos.paso === 2 && datos.en_cocina && datos.en_cocina.indexOf(p) >= 0 ? p.cocina_en : (datos.paso >= 3 ? p.listo_en : p.solicitado_en), mi = mins(ref), cls = mi < 5 ? 'v' : mi < 10 ? 'a' : 'r';
@@ -24,7 +24,7 @@
     s += '</ul>' + (p.notas ? '<div class="nota">Pedido: ' + E(p.notas) + '</div>' : '');
     if (datos.paso >= 3) s += '<div class="dat"><b>' + E(p.nombre_cliente) + '</b> · ' + E(p.telefono) + (p.tipo === 'domicilio' ? '<br>' + E(p.direccion) + (p.referencia ? ' (' + E(p.referencia) + ')' : '') : '<br>Retira en el local') + '<br><b>' + U.clp(p.total) + '</b></div>';
     if (datos.paso === 3 && p.tipo === 'domicilio') {
-      s += p.en_ruta ? '<div class="nota">🛵 En ruta con ' + E(p.ruta_por) + '</div>' : '<div class="rotulo"><div data-qr="' + E(p.codigo_ruta) + '"></div><small>Rótulo de salida · el repartidor lo escanea<br><b>' + E(p.codigo_ruta) + '</b></small></div>';
+      s += p.en_ruta ? '<div class="nota">' + U.ic('moto') + ' En ruta con ' + E(p.ruta_por) + '</div>' : '<div class="rotulo"><div data-qr="' + E(p.codigo_ruta) + '"></div><small>Rótulo de salida · el repartidor lo escanea<br><b>' + E(p.codigo_ruta) + '</b></small></div>';
     }
     if (boton && datos.puede_mover) s += '<button class="btn btn-p" data-id="' + E(p.id) + '" data-a="' + boton[0] + '">' + boton[1] + '</button>';
     return s + '</article>';
@@ -39,7 +39,7 @@
     return '<section class="grupo"><h2>Mapa de mesas</h2><div class="mapa-ley">' + ['verde', 'naranjo', 'rojo', 'lila', 'azul'].map(function (k) { return '<span class="mm-' + k + '">' + NOMC[k] + '</span>'; }).join('') + '</div>' +
       U.ZONAS.map(function (z) {
         var xs = ms.filter(function (m) { return m.zona === z; }); if (!xs.length) return '';
-        return '<h2 style="margin-top:12px">' + U.zonaNombre(z) + '</h2><div class="mapa-m">' + xs.map(function (m) { return '<div class="mm mm-' + m.color + '" title="' + E(m.motivo || m.fase_texto || NOMC[m.color]) + '"><b>' + m.numero + '</b><small>' + (m.color === 'verde' ? 'libre' : m.color === 'azul' ? 'por limpiar · ' + U.duracion(m.minutos) : (m.fase_corta || '') + ' · ' + U.duracion(m.minutos)) + (m.personas > 1 ? ' · 👥' + m.personas : '') + '</small></div>'; }).join('') + '</div>';
+        return '<h2 style="margin-top:12px">' + U.zonaNombre(z) + '</h2><div class="mapa-m">' + xs.map(function (m) { return '<div class="mm mm-' + m.color + '" title="' + E(m.motivo || m.fase_texto || NOMC[m.color]) + '"><b>' + m.numero + '</b><small>' + (m.color === 'verde' ? 'libre' : m.color === 'azul' ? 'por limpiar · ' + U.duracion(m.minutos) : (m.fase_corta || '') + ' · ' + U.duracion(m.minutos)) + (m.personas > 1 ? ' · ' + U.ic('personas') + '' + m.personas : '') + '</small></div>'; }).join('') + '</div>';
       }).join('') + '</section>';
   }
 
@@ -50,20 +50,20 @@
     else if (datos.paso === 2) {
       cuerpo = grupo('Por empezar', datos.solicitados, ['en_cocina', 'Empezar']) + grupo('En cocina', datos.en_cocina, ['listo', 'Listo']) + (filtro !== 'delivery' ? mapa(datos.mapa) : '');
       CONT = [['Por empezar', n(datos.solicitados)], ['En cocina', n(datos.en_cocina)]];
-      extra = '<div class="p-filtro" role="group" aria-label="Qué pedidos ver">' + [['delivery', '🛵 Delivery'], ['mesas', '🍽 Mesas'], ['ambos', 'Ambos']].map(function (f) { return '<button data-f="' + f[0] + '" aria-pressed="' + (filtro === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>';
+      extra = '<div class="p-filtro" role="group" aria-label="Qué pedidos ver">' + [['delivery', '' + U.ic('moto') + ' Delivery'], ['mesas', '' + U.ic('mesa') + ' Mesas'], ['ambos', 'Ambos']].map(function (f) { return '<button data-f="' + f[0] + '" aria-pressed="' + (filtro === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>';
     } else if (datos.paso === 3) {
       cuerpo = grupo('Listos para entregar', datos.listos, null);
       CONT = [['Listos para entregar', n(datos.listos)]];
-      extra = '<div class="p-filtro"><button id="escanear" class="grande">📷 Escanear QR del cliente (retiro)</button></div>';
+      extra = '<div class="p-filtro"><button id="escanear" class="grande">' + U.ic('camara') + ' Escanear QR del cliente (retiro)</button></div>';
       cuerpo = cuerpo.replace(/<button class="btn btn-p" data-id="[^"]*" data-a="entregado">Entregado<\/button>/g, '');
     } else {
       cuerpo = grupo('Para llevar', datos.para_llevar, null) + grupo('En ruta', datos.en_ruta, null);
       CONT = [['Para llevar', n(datos.para_llevar)], ['En ruta', n(datos.en_ruta)]];
-      extra = '<div class="p-filtro"><button id="llevar" class="grande">📷 Escanear rótulo: me lo llevo</button><button id="entregar" class="grande">✅ Escanear QR del cliente: entregado</button></div>';
+      extra = '<div class="p-filtro"><button id="llevar" class="grande">' + U.ic('camara') + ' Escanear rótulo: me lo llevo</button><button id="entregar" class="grande">' + U.ic('check') + ' Escanear QR del cliente: entregado</button></div>';
     }
     var cont = '<div class="p-cont">' + CONT.map(function (c) { return '<div class="c"><b>' + c[1] + '</b><span>' + c[0] + '</span></div>'; }).join('') + '</div>';
     var y = window.scrollY, foco = document.activeElement && document.activeElement.id === 'persona';
-    $('raiz').innerHTML = '<header class="p-top" id="top"><div style="background:#fff;border-radius:10px;padding:4px 8px">' + U.logo(34, true) + '</div><h1 class="titulo">' + NOMBRE[datos.paso] + '</h1>' + (estadoRed ? '<span class="pill pill-err">' + E(estadoRed) + '</span>' : '') + '<span class="reloj" id="reloj"></span><button id="turno" title="Cerrar mi turno en este dispositivo">👤 ' + E(persona) + '</button><button id="mut" aria-pressed="' + mute + '">' + '<span class="ic">' + (mute ? '🔇' : '🔊') + '</span><span class="tx"> ' + (mute ? 'Sonido silenciado' : 'Sonido activo') + '</span>' + '</button></header><div class="p-titulo"><div class="gr">' + GRANDE[datos.paso][0] + '</div><div class="sub">' + GRANDE[datos.paso][1] + '</div></div>' + cont + extra + '<main class="p-body">' + cuerpo + '</main>';
+    $('raiz').innerHTML = '<header class="p-top" id="top"><div style="background:#fff;border-radius:10px;padding:4px 8px">' + U.logo(34, true) + '</div><h1 class="titulo">' + NOMBRE[datos.paso] + '</h1>' + (estadoRed ? '<span class="pill pill-err">' + E(estadoRed) + '</span>' : '') + '<span class="reloj" id="reloj"></span><button id="turno" title="Cerrar mi turno en este dispositivo">' + U.ic('usuario') + ' ' + E(persona) + '</button><button id="mut" aria-pressed="' + mute + '">' + '<span class="ic">' + (mute ? U.ic('silencio') : U.ic('sonido')) + '</span><span class="tx"> ' + (mute ? 'Sonido silenciado' : 'Sonido activo') + '</span>' + '</button></header><div class="p-titulo"><div class="gr">' + GRANDE[datos.paso][0] + '</div><div class="sub">' + GRANDE[datos.paso][1] + '</div></div>' + cont + extra + '<main class="p-body">' + cuerpo + '</main>';
     if (window.qrcode) Array.prototype.forEach.call(document.querySelectorAll('[data-qr]'), function (el) {
       var q = window.qrcode(0, 'M'); q.addData(el.dataset.qr); q.make(); el.innerHTML = q.createImgTag(4, 4);
     });
@@ -98,9 +98,9 @@
     if (e.target.closest('#turno')) { if (window.confirm('¿Cerrar tu turno en este dispositivo? Para volver a entrar hay que escanear el QR del día.')) { clearInterval(timer); window.LNEquipo.olvidar(arrancar); } return; }
     var f = e.target.closest('button[data-f]');
     if (f) { filtro = f.dataset.f; L.guardarLocal('ln_cocina_filtro', filtro); pintar(); return; }
-    if (e.target.closest('#escanear')) { escaneo('Retiro en local', '/api/pantalla/escanear', function (d) { return '✓ Pedido #' + d.numero + ' entregado a ' + d.nombre; }); return; }
-    if (e.target.closest('#llevar')) { if (pedirNombre()) escaneo('Me llevo el pedido', '/api/pantalla/ruta-tomar', function (d) { return '✓ Pedido #' + d.numero + ' · ' + d.direccion; }); return; }
-    if (e.target.closest('#entregar')) { if (pedirNombre()) escaneo('Confirmar entrega', '/api/pantalla/escanear', function (d) { return '✓ Pedido #' + d.numero + ' entregado a ' + d.nombre; }); return; }
+    if (e.target.closest('#escanear')) { escaneo('Retiro en local', '/api/pantalla/escanear', function (d) { return 'Pedido #' + d.numero + ' entregado a ' + d.nombre; }); return; }
+    if (e.target.closest('#llevar')) { if (pedirNombre()) escaneo('Me llevo el pedido', '/api/pantalla/ruta-tomar', function (d) { return 'Pedido #' + d.numero + ' · ' + d.direccion; }); return; }
+    if (e.target.closest('#entregar')) { if (pedirNombre()) escaneo('Confirmar entrega', '/api/pantalla/escanear', function (d) { return 'Pedido #' + d.numero + ' entregado a ' + d.nombre; }); return; }
     var b = e.target.closest('button[data-a]'); if (!b) return;
     b.disabled = true;
     L.api('/api/pantalla/transicion', { metodo: 'POST', pantalla: TOKEN, cuerpo: { pedido_id: b.dataset.id, a: b.dataset.a } }).then(function (r) {
